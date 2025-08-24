@@ -1,0 +1,29 @@
+<div class="container">
+  <mat-card>
+    <mat-card-title>Login</mat-card-title>
+    <mat-card-content>
+      <form (ngSubmit)="login()" #f="ngForm">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Name</mat-label>
+          <input matInput [(ngModel)]="name" name="name" placeholder="Your name">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Email</mat-label>
+          <input matInput [(ngModel)]="email" name="email" type="email" placeholder="user@example.com">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Role</mat-label>
+          <mat-select [(ngModel)]="role" name="role">
+            <mat-option value="buyer">Buyer</mat-option>
+            <mat-option value="seller">Seller</mat-option>
+            <mat-option value="admin">Admin</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary">Enter</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

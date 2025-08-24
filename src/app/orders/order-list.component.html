@@ -1,0 +1,37 @@
+<div class="container">
+  <h2>Orders</h2>
+  <table mat-table [dataSource]="orders$ | async" style="width:100%" class="mat-elevation-z2">
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef> # </th>
+      <td mat-cell *matCellDef="let o">{{o.id}}</td>
+    </ng-container>
+    <ng-container matColumnDef="productId">
+      <th mat-header-cell *matHeaderCellDef> Product </th>
+      <td mat-cell *matCellDef="let o">{{o.productId}}</td>
+    </ng-container>
+    <ng-container matColumnDef="qty">
+      <th mat-header-cell *matHeaderCellDef> Qty </th>
+      <td mat-cell *matCellDef="let o">{{o.qty}}</td>
+    </ng-container>
+    <ng-container matColumnDef="total">
+      <th mat-header-cell *matHeaderCellDef> Total (₦) </th>
+      <td mat-cell *matCellDef="let o">{{o.total | number}}</td>
+    </ng-container>
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef> Status </th>
+      <td mat-cell *matCellDef="let o">{{o.status}}</td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let o">
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item *ngFor="let s of statuses" (click)="setStatus(o, s)">{{s}}</button>
+        </mat-menu>
+        <button mat-button [matMenuTriggerFor]="menu">Set Status</button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

@@ -1,0 +1,23 @@
+<div class="container">
+  <h2>Admin Dashboard</h2>
+  <div class="grid">
+    <mat-card>Revenue: ₦ {{stats.totalRevenue | number}}</mat-card>
+    <mat-card>Orders: {{stats.orders}}</mat-card>
+    <mat-card>Sellers: {{stats.sellers}}</mat-card>
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <mat-card>
+      <mat-card-title>Revenue (mock)</mat-card-title>
+      <canvas baseChart [data]="{labels: stats.months, datasets:[{data: stats.revenueSeries, label:'Revenue'}]}"
+        [type]="'bar'">
+      </canvas>
+    </mat-card>
+    <mat-card>
+      <mat-card-title>Orders (mock)</mat-card-title>
+      <canvas baseChart [data]="{labels: stats.months, datasets:[{data: stats.orderSeries, label:'Orders'}]}"
+        [type]="'line'">
+      </canvas>
+    </mat-card>
+  </div>
+</div>

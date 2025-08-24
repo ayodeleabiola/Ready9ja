@@ -1,0 +1,34 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button [routerLink]="['/']" aria-label="Home">
+    <mat-icon>storefront</mat-icon>
+  </button>
+  <span class="brand">Ready9ja</span>
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="user$ | async as user; else guest">
+    <ng-container [ngSwitch]="user.role">
+      <ng-container *ngSwitchCase="'buyer'">
+        <button mat-button routerLink="/marketplace">Marketplace</button>
+        <button mat-button routerLink="/orders">My Orders</button>
+        <button mat-button routerLink="/favorites">Favorites</button>
+        <button mat-button routerLink="/chat">Chat</button>
+      </ng-container>
+      <ng-container *ngSwitchCase="'seller'">
+        <button mat-button routerLink="/products">My Products</button>
+        <button mat-button routerLink="/orders">Orders</button>
+        <button mat-button routerLink="/chat">Chat</button>
+      </ng-container>
+      <ng-container *ngSwitchCase="'admin'">
+        <button mat-button routerLink="/admin">Dashboard</button>
+        <button mat-button routerLink="/users">Users</button>
+      </ng-container>
+    </ng-container>
+    <span class="muted">| {{user.name || user.email}}</span>
+    <mat-chip class="role-chip" color="accent" selected>{{user.role}}</mat-chip>
+    <button mat-button (click)="logout()">Logout</button>
+  </ng-container>
+
+  <ng-template #guest>
+    <button mat-raised-button color="accent" routerLink="/login">Login</button>
+  </ng-template>
+</mat-toolbar>

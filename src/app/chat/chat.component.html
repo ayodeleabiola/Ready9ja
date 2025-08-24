@@ -1,0 +1,15 @@
+<div class="container">
+  <h2>Chat</h2>
+  <div class="chatbox mat-elevation-z2">
+    <div class="message" *ngFor="let m of messages$ | async">
+      <div><span class="muted">[{{m.timestamp | date:'shortTime'}}]</span> <b>{{m.senderId}}</b>: {{m.text}}</div>
+    </div>
+  </div>
+  <div *ngIf="user$ | async as user" class="composer">
+    <mat-form-field class="w-100" appearance="outline">
+      <mat-label>Type a message</mat-label>
+      <input matInput [(ngModel)]="text" (keyup.enter)="send(user.id)">
+    </mat-form-field>
+    <button mat-raised-button color="primary" (click)="send(user.id)">Send</button>
+  </div>
+</div>

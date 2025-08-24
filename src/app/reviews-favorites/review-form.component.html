@@ -1,0 +1,18 @@
+<mat-card>
+  <mat-card-title>Leave a Review</mat-card-title>
+  <mat-card-content class="grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Product ID</mat-label>
+      <input matInput type="number" [(ngModel)]="model.productId">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Rating (1-5)</mat-label>
+      <input matInput type="number" [(ngModel)]="model.rating">
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Comment</mat-label>
+      <textarea matInput rows="3" [(ngModel)]="model.comment"></textarea>
+    </mat-form-field>
+    <button mat-raised-button color="accent" (click)="submit()">Submit</button>
+  </mat-card-content>
+</mat-card>
